@@ -1,0 +1,52 @@
+---
+// Site header: logo → #top, five anchors, the phone as text and the call button (1440);
+// logo, call icon and menu button (390). The mobile menu works with JS (src/scripts/site.ts); without JS the call icon stays.
+import CallButton from "./CallButton.astro";
+import { PHONES, HOURS } from "../data/clinic";
+import { asset } from "../lib/asset";
+
+const NAV = [
+  { href: "#directions", label: "Напрями" },
+  { href: "#rehab", label: "Реабілітація" },
+  { href: "#prices", label: "Ціни" },
+  { href: "#doctors", label: "Лікарі" },
+  { href: "#contacts", label: "Контакти" },
+];
+const main = PHONES[0];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__bar">
+    <a class="site-header__logo" href="#top">
+      <img src={asset("img/logo-color.svg")} width="103" height="48" alt="Kopf Clinic" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list">
+        {NAV.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={main.href} data-rec="R-001">{main.display}</a>
+      <CallButton class="site-header__btn" rec="R-001" />
+      <a class="icon-btn icon-btn--call" href={main.href} aria-label="Зателефонувати" data-rec="R-001">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6.6 3.5 9 3l1.9 4.6-2.2 1.6a11.6 11.6 0 0 0 6.1 6.1l1.6-2.2L21 15l-.5 2.4a2.6 2.6 0 0 1-2.6 2.1C10 19.5 4.5 14 4.5 6.1a2.6 2.6 0 0 1 2.1-2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="icon-btn icon-btn--menu" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Відкрити меню</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="icon-menu__a" d="M3 8h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="icon-menu__b" d="M3 16h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="mobile-menu" hidden data-menu>
+    <div class="container mobile-menu__inner">
+      <nav aria-label="Розділи сторінки, меню">
+        <ul class="mobile-menu__list">
+          {NAV.map((n) => <li><a class="mobile-menu__link" href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="mobile-menu__phones">
+        {PHONES.map((p) => <li><a class="mobile-menu__phone" href={p.href}>{p.display}</a></li>)}
+      </ul>
+      <p class="mobile-menu__hours">{HOURS[0].short} {HOURS[0].time}, {HOURS[1].short.toLowerCase()} {HOURS[1].time}</p>
+    </div>
+  </div>
+</header>

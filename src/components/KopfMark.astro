@@ -1,0 +1,27 @@
+---
+// The client's profile mark used as a map: a band marks the "level" of a direction on the head.
+// `bands` — the full mark with all four bands, shown on hover/focus of their rows (hero schema).
+// `level` — the small level marker: one profile of the mark with one band, always shown.
+import { LEVELS, type Level } from "../data/clinic";
+import { MARK_VIEWBOX, MARK_W, MARK_H, PROFILE_VIEWBOX } from "../data/mark";
+
+interface Props { level?: Level; bands?: boolean; class?: string; }
+const { level, bands = false, class: cls } = Astro.props;
+const bandH = MARK_H * (bands ? 0.11 : 0.15);
+const list: Level[] = bands ? (Object.keys(LEVELS) as Level[]) : level ? [level] : [];
+const shape = bands ? "#kopf-path" : "#kopf-profile";
+const clip = bands ? "url(#kopf-clip)" : "url(#kopf-clip-profile)";
+---
+<svg class:list={["kopf-mark", cls]} viewBox={bands ? MARK_VIEWBOX : PROFILE_VIEWBOX} aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMin meet">
+  <use href={shape} class="kopf-mark__shape"></use>
+  {list.map((l) => (
+    <rect
+      class:list={["kopf-mark__band", `kopf-mark__band--${l}`]}
+      x="0"
+      y={(LEVELS[l].y * MARK_H - bandH / 2).toFixed(1)}
+      width={MARK_W}
+      height={bandH.toFixed(1)}
+      clip-path={clip}
+    ></rect>
+  ))}
+</svg>

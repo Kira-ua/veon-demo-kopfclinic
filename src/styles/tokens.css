@@ -1,0 +1,66 @@
+/* Hallmark · shape: book page, call-led (hero → directions → rehab → prices → doctors → reviews → clinic → contacts) · genre: editorial · theme: custom · job: book · idea: "Kopf — це голова: профіль із логотипа — карта напрямів на своїй висоті, кожен рядок веде до дзвінка" · vibe: "спокійна точність, людський голос, один колір бренду"
+ * paper: #F4F6FB · accent: #293C7D · display: Brygada 1918 · body: Commissioner · hero: H1 і дзвінок ліворуч, справа збільшений знак-профіль з 4 виносками-напрямами · nav: логотип, 5 якорів, номер текстом і кнопка дзвінка (свідомо: номер — головна дія) · footer: продовження синього блоку контактів, без колонок посилань · imagery: client photos · signature: профіль голови з логотипа як карта напрямів і маркер рівня по всій сторінці
+ * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E (direction photos are 480 px originals from the client site), kept them small inside the rows and let the type and the mark carry the scale */
+/* Hallmark · answered F4 · one action on the page (call): .btn on light paper, .btn--inverse is the same action on the blue field, .icon-btn--call is the 44 px phone version in the 390 header — not three competing primaries */
+/* Hallmark · waive 39b · .btn 56px, .btn--big 64px with the number on a second line · concept.md «Кнопки»: 56/64 px for older visitors (relatives of stroke patients), the call is the only action */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md); values below come only from design/concept.md (veon-concept). */
+:root {
+  /* colour roles (concept.md §5 Look, «Дизайн-система для FULL») */
+  --color-bg: #F4F6FB;
+  --color-well: #E6EAF4;
+  --color-text: #121A38;
+  --color-muted: #4B5573;
+  --color-accent: #293C7D;
+  --color-deep: #162C67;
+  --color-band: #3B559A;
+  --color-on: #F4F6FB;
+  --color-accent-ink: #F4F6FB;
+  --color-on-muted: #C3CBE6;
+  --color-rule: #C5CCDF;
+  --color-border: #6B7596;
+
+  /* type */
+  --font-display: "Brygada 1918", "Brygada Fallback", Georgia, serif;
+  --font-body: "Commissioner", "Commissioner Fallback", Arial, sans-serif;
+  --fs-h1: clamp(2.75rem, 1.55rem + 4.2vw, 5.5rem);
+  --fs-h2: clamp(2.25rem, 1.75rem + 1.9vw, 3.5rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-body: 1.125rem;
+  --fs-small: 0.9375rem;
+  --fs-price: 1.5rem;
+  --fs-row: 1.25rem;
+
+  /* space: 4·8·12·16·24·40·64·96·144 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2.5rem;
+  --s-7: 4rem;
+  --s-8: 6rem;
+  --s-9: 9rem;
+  --gutter: 1.5rem;
+  --pad: 1rem;
+  --container: 1360px;
+  --header-h: 64px;
+
+  --radius: 4px;
+  --line: 1px;
+
+  /* motion: 120 / 220 / 420 ms */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 420ms;
+  --space: var(--pad);
+}
+@media (min-width: 768px) {
+  :root { --pad: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --pad: 2.5rem; --header-h: 76px; }
+}

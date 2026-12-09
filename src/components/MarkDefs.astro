@@ -1,0 +1,12 @@
+---
+// Shared geometry of the profile mark: one path, one clip. Every KopfMark on the page reuses it via <use>.
+import { MARK_PATH, PROFILE_PATH } from "../data/mark";
+---
+<svg class="mark-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <path id="kopf-path" d={MARK_PATH}></path>
+    <path id="kopf-profile" d={PROFILE_PATH}></path>
+    <clipPath id="kopf-clip" clipPathUnits="userSpaceOnUse"><use href="#kopf-path"></use></clipPath>
+    <clipPath id="kopf-clip-profile" clipPathUnits="userSpaceOnUse"><use href="#kopf-profile"></use></clipPath>
+  </defs>
+</svg>

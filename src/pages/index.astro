@@ -1,0 +1,340 @@
+---
+// Kopf Clinic — homepage. Source of every decision: design/concept.md; facts: veon/client.json.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import SiteHead from "../components/SiteHead.astro";
+import MarkDefs from "../components/MarkDefs.astro";
+import KopfMark from "../components/KopfMark.astro";
+import CallButton from "../components/CallButton.astro";
+import "../styles/site.css";
+import { asset } from "../lib/asset";
+import {
+  LEVELS, DIRECTIONS, PRICES, DOCTORS, REVIEWS, AMENITIES, REHAB_CONDITIONS,
+  PHONES, EMAIL, HOURS, ADDRESS, MAP_URL, SOCIALS,
+} from "../data/clinic";
+
+const SOON = "Розділ у розробці";
+const srcset = (base: string, widths: number[]) => widths.map((w) => `${asset(`img/${base}-${w}.webp`)} ${w}w`).join(", ");
+const rehabTeam = DOCTORS[0].people;
+const doctorsTotal = DOCTORS.reduce((n, g) => n + g.people.length, 0);
+---
+<Base
+  lang="uk"
+  title="Клініка голови та шиї в Ужгороді | Kopf Clinic"
+  description="Стаціонарна реабілітація після інсульту, ЛОР для дорослих і дітей, неврологія, дослідження сну. Ужгород, вул. Степана Добоша, 8. Тел. +38 095 555 44 25"
+>
+  <SiteHead slot="head" />
+  <Fragment slot="header">
+    <MarkDefs />
+    <Header />
+  </Fragment>
+
+  <!-- 1. hero -->
+  <Section id="hero" rec="R-001,R-002,R-011,G-R001,MA-R007,S-R014" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__title">Клініка голови та шиї в Ужгороді</h1>
+        <p class="hero__lead">Стаціонар для відновлення після інсульту, ЛОР для дорослих і дітей, неврологія і дослідження сну</p>
+        <div class="hero__action">
+          <CallButton size="big" withNumber rec="R-001" />
+          <p class="hero__hours">Пн–пт 8:00–18:00, сб 8:00–16:00</p>
+        </div>
+      </div>
+      <div class="schema" role="group" aria-label="Схема: напрями клініки за ділянками голови і шиї" data-rec="R-002">
+        <KopfMark bands class="schema__mark" />
+        <ul class="schema__rows">
+          {DIRECTIONS.map((d, i) => (
+            <li
+              class="schema__row"
+              data-level={d.level}
+              style={`--y:${LEVELS[d.level].y};--reach:${LEVELS[d.level].reach};--i:${i}`}
+            >
+              <a class="schema__link" href={d.level === "rehab" ? "#rehab" : `#${d.id}`}>
+                <span class="schema__label">{d.title}</span>
+                <span class="schema__line" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. directions -->
+  <Section id="directions" rec="R-002,R-010" class="directions">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">Чотири напрями на Добоша, 8</h2>
+        <p class="section-head__text">Знайдіть свою ділянку на профілі: від відновлення після інсульту до дихання уві сні.</p>
+      </div>
+    </div>
+    <ol class="dir-list">
+      {DIRECTIONS.map((d) => (
+        <li id={d.id} class:list={["dir", `dir--${d.level}`]} data-level={d.level}>
+          <div class="container dir__grid" data-reveal>
+            <KopfMark level={d.level} class="marker dir__marker" />
+            <div class="dir__head">
+              <h3 class="h3 dir__title">{d.title}</h3>
+              <p class="dir__situation">{d.situation}</p>
+              <p class="dir__more">
+                {d.more.anchor
+                  ? <a class="text-link" href={d.more.anchor}>{d.more.label}</a>
+                  : <FutureLink note={SOON} class="text-link text-link--soon">{d.more.label}</FutureLink>}
+              </p>
+            </div>
+            <div class="dir__body">
+              <ul class="dir__services">
+                {d.services.map((s) => <li>{s}</li>)}
+              </ul>
+              {d.note && <p class="dir__note">{d.note}</p>}
+            </div>
+            <img
+              class="dir__photo"
+              src={asset(`img/${d.photo.base}-${d.photo.widths[d.photo.widths.length - 1]}.webp`)}
+              srcset={srcset(d.photo.base, d.photo.widths)}
+              sizes="(min-width: 1024px) 300px, (min-width: 768px) 40vw, calc(100vw - 32px)"
+              width={d.photo.w}
+              height={d.photo.h}
+              alt={d.photo.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="container">
+      <p class="dir-eye" data-rec="R-010">Офтальмологія — окрема клініка Kopf Eye Clinic у цьому ж будинку.</p>
+    </div>
+  </Section>
+
+  <!-- 3. rehab -->
+  <Section id="rehab" class="rehab field">
+    <div class="rehab__grid">
+      <figure class="rehab__photo">
+        <img
+          src={asset("img/rehab-walk-1000.webp")}
+          srcset={srcset("rehab-walk", [640, 1000, 1600])}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          width="1600"
+          height="945"
+          alt="Фізичний терапевт Kopf Clinic іде поруч із пацієнтом під час заняття з ходьби"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="rehab__content" data-reveal>
+        <KopfMark level="rehab" class="marker marker--on-field" />
+        <h2 class="h2">Стаціонар під цілодобовим наглядом</h2>
+        <p class="rehab__lead">Інтенсивне відновлення після інсульту, травм і операцій у стаціонарі під цілодобовим наглядом фахівців.</p>
+        <ul class="rehab__conditions">
+          {REHAB_CONDITIONS.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="rehab__day">Денне перебування і амбулаторні заняття — теж тут.</p>
+        <h3 class="rehab__team-title">Команда реабілітації</h3>
+        <ul class="rehab__team">
+          {rehabTeam.map((p) => <li><span class="rehab__name">{p.name}</span> <span class="rehab__role">{p.role}</span></li>)}
+          <li><span class="rehab__name">Логопед і психолог</span> <span class="rehab__role">Також у команді стаціонару</span></li>
+        </ul>
+        <div class="rehab__cta">
+          <p class="rehab__price">Вартість курсу залежить від стану пацієнта — назвемо її телефоном.</p>
+          <CallButton tone="inverse" withNumber rec="R-001" />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. prices -->
+  <Section id="prices" rec="R-005,G-R004" class="prices">
+    <div class="container prices__grid">
+      <div class="prices__aside" data-reveal>
+        <h2 class="h2">Ціни з прайсу клініки</h2>
+        <p class="prices__note">Ціни в гривнях. Остаточну вартість уточнюйте телефоном.</p>
+        <CallButton rec="R-001" />
+        <p class="prices__full"><FutureLink note={SOON} class="text-link text-link--soon">Повний прайс</FutureLink></p>
+      </div>
+      <div class="prices__groups">
+        {PRICES.map((g) => (
+          <div class="price-group" data-level={g.level} data-reveal>
+            <div class="group-head">
+              <KopfMark level={g.level} class="marker marker--sm" />
+              <h3 class="h3 group-head__title" id={`price-${g.level}`}>{g.title}</h3>
+            </div>
+            <table class="price-table" aria-labelledby={`price-${g.level}`}>
+              <tbody>
+                {g.rows.map((r) => (
+                  <tr>
+                    <th scope="row" class="price-table__name">{r.name}</th>
+                    <td class="price-table__price">{r.price}&nbsp;<span class="price-table__cur">грн</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. doctors -->
+  <Section id="doctors" rec="R-007" class="doctors">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">{doctorsTotal} фахівців за напрямами</h2>
+      </div>
+      <div class="doctors__groups">
+        {DOCTORS.map((g) => (
+          <div class:list={["doc-group", `doc-group--${g.level}`]} data-reveal>
+            <div class="group-head">
+              <KopfMark level={g.level} class="marker marker--sm" />
+              <h3 class="h3 group-head__title">{g.title}</h3>
+            </div>
+            <ul class="doc-list">
+              {g.people.map((p) => (
+                <li class="doc">
+                  <img
+                    class="doc__photo"
+                    src={asset(`img/dr-${p.photo}-192.webp`)}
+                    srcset={`${asset(`img/dr-${p.photo}-112.webp`)} 112w, ${asset(`img/dr-${p.photo}-192.webp`)} 192w`}
+                    sizes="(min-width: 768px) 88px, 56px"
+                    width="88"
+                    height="88"
+                    alt={`${p.name}, ${p.role.toLowerCase()}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="doc__text">
+                    <FutureLink note={SOON} class="doc__name">{p.name}</FutureLink>
+                    <span class="doc__role">{p.role}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. reviews -->
+  <Section id="reviews" rec="R-012" class="reviews">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">Чотири відгуки пацієнтів</h2>
+        <p class="section-head__text">Відгуки пацієнтів, опубліковані клінікою.</p>
+      </div>
+      <div class="reviews__grid">
+        {REVIEWS.map((r, i) => (
+          <figure class:list={["review", `review--${i + 1}`]} data-reveal>
+            <blockquote class="review__quote">
+              {r.text.map((t) => <p>{t}</p>)}
+            </blockquote>
+            <figcaption class="review__who">
+              <span class="review__name">{r.name}, {r.city}</span>
+              <span class="review__topic">{r.topic}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. clinic -->
+  <Section id="clinic" class="clinic">
+    <div class="container clinic__grid">
+      <figure class="clinic__photo">
+        <img
+          src={asset("img/clinic-team-1164.webp")}
+          srcset={srcset("clinic-team", [720, 1164])}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          width="1164"
+          height="1007"
+          alt="Лікарі Kopf Clinic разом розглядають знімок голови на моніторі"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="clinic__content" data-reveal>
+        <h2 class="h2">Пандус, ліфт і дитячий куточок</h2>
+        <p class="clinic__lead">Kopf німецькою — «голова». Клініка об’єднує фахівців з різних аспектів здоров’я голови та шиї в одному будинку.</p>
+        <ul class="clinic__list">
+          {AMENITIES.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="clinic__links">
+          <FutureLink note={SOON} class="text-link text-link--soon">Про клініку</FutureLink>
+          <FutureLink note={SOON} class="text-link text-link--soon">Документи</FutureLink>
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. contacts + footer (one deep field) -->
+  <Section id="contacts" rec="R-004" class="contacts field field--deep">
+    <div class="container contacts__grid">
+      <div class="contacts__main" data-reveal>
+        <h2 class="contacts__address">Вул. Степана Добоша, 8</h2>
+        <p class="contacts__city">{ADDRESS.city}, {ADDRESS.postal}</p>
+        <ul class="phones">
+          {PHONES.map((p, i) => (
+            <li>
+              <a class:list={["phone", i === 0 && "phone--main"]} href={p.href}>
+                <span class="phone__number">{p.display}</span>
+                <span class="phone__label">{p.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="contacts__side" data-reveal>
+        <table class="hours">
+          <caption class="hours__caption">Графік роботи</caption>
+          <tbody>
+            {HOURS.map((h) => <tr><th scope="row">{h.days}</th><td>{h.time}</td></tr>)}
+          </tbody>
+        </table>
+        <p class="contacts__mail" data-rec="R-003,G-R003,MA-R008">
+          <span class="contacts__mail-label">Для звернень поза графіком</span>
+          <a class="text-link text-link--on" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </p>
+        <p class="contacts__map"><a class="text-link text-link--on" href={MAP_URL} rel="noopener" target="_blank">Відкрити адресу на карті</a></p>
+        <ul class="socials" data-rec="R-009,S-R011" aria-label="Соцмережі Kopf Clinic">
+          {SOCIALS.map((s) => <li><a class="text-link text-link--on" href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}
+        </ul>
+      </div>
+      <figure class="contacts__photo">
+        <img
+          src={asset("img/clinic-sign-772.webp")}
+          srcset={srcset("clinic-sign", [480, 772])}
+          sizes="(min-width: 1024px) 30vw, 100vw"
+          width="772"
+          height="668"
+          alt="Настінний логотип Kopf Clinic біля стійки реєстрації"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+  </Section>
+
+  <footer slot="footer" class="site-footer field field--deep">
+    <div class="container site-footer__grid">
+      <a class="site-footer__logo" href="#top"><img src={asset("img/logo-white.svg")} width="86" height="40" alt="Kopf Clinic" loading="lazy" /></a>
+      <p class="site-footer__eye" data-rec="R-010">Офтальмологія — окрема клініка Kopf Eye Clinic за цією ж адресою.</p>
+      <ul class="site-footer__links">
+        <li><FutureLink note={SOON} class="text-link text-link--soon text-link--on">Про клініку</FutureLink></li>
+        <li><FutureLink note={SOON} class="text-link text-link--soon text-link--on">Документи</FutureLink></li>
+        <li><FutureLink note={SOON} class="text-link text-link--soon text-link--on">Блог</FutureLink></li>
+        <li><FutureLink note={SOON} class="text-link text-link--soon text-link--on">Політика конфіденційності</FutureLink></li>
+      </ul>
+      <p class="site-footer__copy">© 2026 Kopf Clinic</p>
+    </div>
+  </footer>
+
+  <a slot="footer" class="sticky-call" href={PHONES[0].href} data-sticky-call data-rec="R-001">Зателефонувати</a>
+</Base>
+
+<script>
+  import "../scripts/site.ts";
+</script>

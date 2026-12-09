@@ -1,0 +1,16 @@
+---
+// The one primary action of the site: a call. Same wording everywhere («Зателефонувати»).
+import { PHONES } from "../data/clinic";
+
+interface Props { tone?: "primary" | "inverse"; size?: "big" | "regular"; withNumber?: boolean; rec?: string; class?: string; }
+const { tone = "primary", size = "regular", withNumber = false, rec, class: cls } = Astro.props;
+const phone = PHONES[0];
+---
+<a
+  class:list={["btn", `btn--${tone}`, `btn--${size}`, withNumber && "btn--number", cls]}
+  href={phone.href}
+  data-rec={rec}
+>
+  <span class="btn__label">Зателефонувати</span>
+  {withNumber && <span class="btn__number">{phone.display}</span>}
+</a>

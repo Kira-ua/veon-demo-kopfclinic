@@ -1,0 +1,30 @@
+---
+// <head> extras: main font preload, favicon, JSON-LD MedicalClinic (no rating, no reviews in markup).
+import { PHONES, EMAIL, ADDRESS, SOCIALS } from "../data/clinic";
+import { asset } from "../lib/asset";
+import brygadaCyr from "../assets/fonts/brygada-cyrillic.woff2?url";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Kopf Clinic",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Степана Добоша, 8",
+    addressLocality: ADDRESS.city,
+    postalCode: ADDRESS.postal,
+    addressRegion: ADDRESS.region,
+    addressCountry: "UA",
+  },
+  telephone: PHONES.map((p) => p.href.replace("tel:", "")),
+  email: EMAIL,
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "16:00" },
+  ],
+  medicalSpecialty: ["Otolaryngologic", "Neurologic", "PhysicalTherapy"],
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+<link rel="preload" href={brygadaCyr} as="font" type="font/woff2" crossorigin />
+<link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
